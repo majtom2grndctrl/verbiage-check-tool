@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.js.map
+
+# Bun
+bun.lockb
+.bun-cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Debug output
+*.log
