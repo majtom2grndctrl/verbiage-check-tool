@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import { parseArgs } from "util";
 import { Glob } from "bun";
 import { processFiles } from "./pipeline.js";
@@ -55,10 +56,16 @@ const opts: CLIOptions = {
   showExamples: rawShowExamples,
 };
 
-const glob = new Glob(opts.glob);
-const paths = (await Array.fromAsync(glob.scan("."))).filter(
-  (p) => !p.startsWith("node_modules/") && !p.includes("/node_modules/")
-);
+const isNodeModules = (p: string) =>
+  p.startsWith("node_modules/") || p.includes("/node_modules/");
+
+let paths: string[];
+if (positionals.length > 1) {
+  paths = positionals.filter((p) => !isNodeModules(p));
+} else {
+  const glob = new Glob(opts.glob);
+  paths = (await Array.fromAsync(glob.scan("."))).filter((p) => !isNodeModules(p));
+}
 
 if (paths.length === 0) {
   console.error(`No files matched: ${opts.glob}`);
